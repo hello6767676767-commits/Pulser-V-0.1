@@ -1,41 +1,9 @@
 import customtkinter as ctk
-from pymem import Pymem
-import subprocess
-import time
+from logic import launch_cmd, color_options, quit_Dashboard
+from terminal import term_cmds
 
 root = ctk.CTk()
 root.geometry("800x600")
-
-def term_cmds():
-    global cmd_process
-    cmd_window = ctk.CTkToplevel(master=root)
-    cmd_window.title("Terminal Commands")
-
-    def quit_cmds():
-        cmd_window.destroy()
-
-    def run_dir():
-        subprocess.run("dir", shell=True)
-
-    run_dir_btn = ctk.CTkButton(cmd_window,text="Run dir",command=run_dir)
-    run_dir_btn.configure(fg_color="#C2BF3E")
-    run_dir_btn.pack()
-
-    quit_cmd = ctk.CTkButton(cmd_window,text="Quit",command=quit_cmds)
-    quit_cmd.configure(fg_color="#C2BF3E")
-    quit_cmd.pack()
-
-    cmd_window.mainloop()
-
-def color_options(choice):
-    print(choice)
-    root.configure(fg_color=choice)
-
-def launch_cmd():
-    subprocess.Popen(["cmd.exe"], creationflags=subprocess.CREATE_NEW_CONSOLE)
-
-def quit():
-    root.destroy()
 
 side_panel = ctk.CTkFrame(master=root,fg_color="#404040", width=150, height=600)
 side_panel.pack(side="left")
@@ -65,18 +33,18 @@ file_btn = ctk.CTkButton(root,text="File")
 file_btn.configure(fg_color="#C2BF3E", text_color="Black",)
 file_btn.place(relx=0.09, rely=0.2, anchor="center")
 
-quitbtn = ctk.CTkButton(root,text="Quit",command=quit)
+quitbtn = ctk.CTkButton(root, text="Quit", command=lambda: quit_Dashboard(root))
 quitbtn.configure(fg_color="#C2BF3E", text_color="Black")
 quitbtn.place(relx=0.09, rely=0.9, anchor="center")
 
-terminal_cmds = ctk.CTkButton(root,text="Terminal Commands",command=term_cmds)
+terminal_cmds = ctk.CTkButton(root, text="Terminal Commands", command=lambda: term_cmds(root))
 terminal_cmds.configure(fg_color="#C2BF3E", text_color="Black")
 terminal_cmds.place(relx=0.09, rely=0.4, anchor="center")
 
 color_dropdown = ctk.CTkComboBox(root,
                                  values=["Red", "green", "blue", "gray", "white", "black", "cyan", "magenta"],
                                  fg_color="gray",
-                                 command=color_options)
+                                 command=lambda c: color_options(c, root))
 
 color_dropdown.place(relx=0.0, rely=0.7, anchor="sw")
 color_dropdown.set("gray")
