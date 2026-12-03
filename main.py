@@ -51,4 +51,5 @@ color_dropdown.set("gray")
 color_dropdown.configure(bg_color="#404040")
 
 root.configure(fg_color="gray")
+
 root.mainloop()
