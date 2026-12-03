@@ -9,3 +9,6 @@ def launch_cmd():
 
 def quit_Dashboard(root):
     root.destroy()
+
+def login_quit(login_app):
+    login_app.destroy()
